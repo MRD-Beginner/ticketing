@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #004ac6;
+    --color-primary-container: #2563eb;
+    --color-on-primary: #ffffff;
+    --color-on-primary-container: #eeefff;
+    --color-surface: #faf8ff;
+    --color-surface-container: #1e293b;
+    --color-surface-container-low: #1e293b;
+    --color-surface-container-highest: #e1e2ed;
+    --color-on-surface: #f8fafc;
+    --color-on-surface-variant: #94a3b8;
+    --color-outline: #64748b;
+    --color-outline-variant: #334155;
+    --color-tertiary: #943700;
+    --color-error: #ba1a1a;
+    --color-background: #0f172a;
+
+    --font-family-sans: 'Inter', sans-serif;
+    --font-family-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: var(--font-family-sans);
+}
+
+.glass-panel {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(51, 65, 85, 0.5);
+}
+
+.lightning-glow {
+    filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.6));
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-spin-custom {
+    animation: spin 1s linear infinite;
+}
