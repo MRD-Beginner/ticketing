@@ -59,7 +59,7 @@ const SEVERITY_ORDER = { Critical: 1, High: 2, Medium: 3 };
 // ── Styles ────────────────────────────────────────────────────────────────────
 const S = {
     root: { display: 'flex', height: '100vh', overflow: 'hidden', backgroundColor: '#020617', color: '#f8fafc', fontFamily: "'Inter', sans-serif" },
-    main: { marginLeft: '240px', display: 'flex', flexDirection: 'column', flex: 1, height: '100vh', overflow: 'hidden', backgroundColor: '#020617' },
+    main: { marginLeft: '250px', display: 'flex', flexDirection: 'column', flex: 1, height: '100vh', overflow: 'hidden', backgroundColor: '#020617' },
     header: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '64px', padding: '0 24px', borderBottom: '1px solid rgba(51,65,85,0.3)', backgroundColor: '#020617', flexShrink: 0 },
     searchWrap: { position: 'relative', width: '100%', maxWidth: '400px' },
     searchInput: { width: '100%', background: '#0f172a', border: '1px solid rgba(51,65,85,0.5)', borderRadius: '9999px', padding: '8px 16px 8px 44px', fontSize: '14px', color: '#f8fafc', outline: 'none', fontFamily: "'Inter', sans-serif", boxSizing: 'border-box' },

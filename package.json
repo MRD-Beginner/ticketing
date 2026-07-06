@@ -24,6 +24,7 @@
     "dependencies": {
         "install": "^0.13.0",
         "npm": "^11.17.0",
+        "three": "^0.185.1",
         "ziggy-js": "^2.6.3"
     }
 }

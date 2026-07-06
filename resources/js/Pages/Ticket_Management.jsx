@@ -392,7 +392,7 @@ export default function TicketManagement() {
             <div style={{ display: 'flex', height: '100vh', overflow: 'hidden', backgroundColor: '#020617', color: '#f8fafc', fontFamily: "'Inter', sans-serif" }}>
                 <Sidebar />
 
-                <main style={{ marginLeft: '240px', display: 'flex', flexDirection: 'column', flex: 1, height: '100vh', overflow: 'hidden' }}>
+                <main style={{ marginLeft: '250px', display: 'flex', flexDirection: 'column', flex: 1, height: '100vh', overflow: 'hidden' }}>
 
                     {/* Header */}
                     <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '64px', padding: '0 24px', background: '#020617', borderBottom: '1px solid rgba(255,255,255,0.05)', flexShrink: 0, animation: 'headerSlide 0.4s ease' }}>

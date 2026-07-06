@@ -6,13 +6,13 @@ const NAV_ITEMS = [
         icon: 'dashboard',
         label: 'Dashboard',
         href: route('dashboard'),
-        active: route().current('dashboard'),
+        routeName: 'dashboard',
     },
     {
         icon: 'confirmation_number',
         label: 'Ticket Queue',
         href: route('tickets'),
-        active: route().current('tickets'),
+        routeName: 'tickets',
     },
     {
         icon: 'inventory_2',
@@ -20,7 +20,7 @@ const NAV_ITEMS = [
         href: route().has('assets.index')
             ? route('assets.index')
             : null,
-        active: route().current('assets.*'),
+        routeName: 'assets',
     },
     {
         icon: 'lan',
@@ -28,29 +28,29 @@ const NAV_ITEMS = [
         href: route().has('network.index')
             ? route('network.index')
             : null,
-        active: route().current('network.*'),
+        routeName: 'network.*',
     },
-    {
-        icon: 'assessment',
-        label: 'SLA Reports',
-        href: route().has('reports.index')
-            ? route('reports.index')
-            : null,
-        active: route().current('reports.*'),
-    },
-    {
-        icon: 'settings',
-        label: 'Settings',
-        href: route().has('settings.index')
-            ? route('settings.index')
-            : null,
-        active: route().current('settings.*'),
-    },
+    // {
+    //     icon: 'assessment',
+    //     label: 'SLA Reports',
+    //     href: route().has('reports.index')
+    //         ? route('reports.index')
+    //         : null,
+    //     routeName: 'reports.*',
+    // },
+    // {
+    //     icon: 'settings',
+    //     label: 'Settings',
+    //     href: route().has('settings.index')
+    //         ? route('settings.index')
+    //         : null,
+    //     routeName: 'settings.*',
+    // },
     {
         icon: 'lunch_dining',
         label: 'Order Food',
         href: null,
-        active: false,
+        routeName: null,
     },
 ];
 
@@ -61,7 +61,7 @@ const BOTTOM_NAV_ITEMS = [
         href: route().has('knowledge.index')
             ? route('knowledge.index')
             : null,
-        active: route().current('knowledge.*'),
+        routeName: 'knowledge.*',
     },
     {
         icon: 'contact_support',
@@ -69,12 +69,16 @@ const BOTTOM_NAV_ITEMS = [
         href: route().has('support.index')
             ? route('support.index')
             : null,
-        active: route().current('support.*'),
+        routeName: 'support.*',
     },
 ];
 
 function NavItem({ item, index }) {
     const [hover, setHover] = useState(false);
+
+    const isActive =
+        item.routeName &&
+        route().current(item.routeName);
 
     const style = {
         display: 'flex',
@@ -87,17 +91,17 @@ function NavItem({ item, index }) {
         fontSize: '13px',
         transition: 'all .2s',
         cursor: item.href ? 'pointer' : 'not-allowed',
-        color: item.active
+        color: isActive
             ? '#2563eb'
             : hover
             ? '#ffffff'
             : '#cbd5e1',
-        background: item.active
+        background: isActive
             ? 'rgba(37,99,235,.15)'
             : hover
             ? 'rgba(255,255,255,.05)'
             : 'transparent',
-        borderLeft: item.active
+        borderLeft: isActive
             ? '4px solid #2563eb'
             : '4px solid transparent',
         opacity: item.href ? 1 : 0.5,
@@ -109,7 +113,7 @@ function NavItem({ item, index }) {
             <span className="material-symbols-outlined">
                 {item.icon}
             </span>
-            {item.label}
+            <span>{item.label}</span>
         </>
     );
 
@@ -135,12 +139,12 @@ export default function Sidebar({ onLogout }) {
             <style>{`
                 @keyframes fadeIn {
                     from {
-                        opacity:0;
-                        transform:translateX(-20px);
+                        opacity: 0;
+                        transform: translateX(-20px);
                     }
                     to {
-                        opacity:1;
-                        transform:translateX(0);
+                        opacity: 1;
+                        transform: translateX(0);
                     }
                 }
             `}</style>
@@ -159,6 +163,7 @@ export default function Sidebar({ onLogout }) {
                     zIndex: 50,
                 }}
             >
+                {/* Logo */}
                 <div
                     style={{
                         padding: '24px 20px',
@@ -203,6 +208,7 @@ export default function Sidebar({ onLogout }) {
                     </div>
                 </div>
 
+                {/* Menu */}
                 <nav style={{ flex: 1 }}>
                     {NAV_ITEMS.map((item, i) => (
                         <NavItem
@@ -213,6 +219,7 @@ export default function Sidebar({ onLogout }) {
                     ))}
                 </nav>
 
+                {/* Bottom */}
                 <div
                     style={{
                         borderTop: '1px solid #1e293b',
@@ -248,6 +255,7 @@ export default function Sidebar({ onLogout }) {
                                 justifyContent: 'center',
                                 alignItems: 'center',
                                 color: '#fff',
+                                fontWeight: 'bold',
                             }}
                         >
                             A
